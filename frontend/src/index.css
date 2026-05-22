@@ -1,0 +1,335 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #6366f1;
+  --color-secondary: #22d3ee;
+  --color-background: #0f0f1a;
+  --color-surface: #1a1a2e;
+  --color-border: #2d2d44;
+}
+
+body {
+  background-color: var(--color-background);
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+/* 视图容器样式 */
+.viewer-container {
+  background: #000;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.viewer-container.axial {
+  border-color: #3b82f6;
+}
+
+.viewer-container.coronal {
+  border-color: #22c55e;
+}
+
+.viewer-container.sagittal {
+  border-color: #eab308;
+}
+
+.viewer-container.volume3d {
+  border-color: #a855f7;
+}
+
+/* 视图标签 */
+.viewer-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.viewer-label.axial {
+  color: #3b82f6;
+  border: 1px solid #3b82f6;
+}
+
+.viewer-label.coronal {
+  color: #22c55e;
+  border: 1px solid #22c55e;
+}
+
+.viewer-label.sagittal {
+  color: #eab308;
+  border: 1px solid #eab308;
+}
+
+.viewer-label.volume3d {
+  color: #a855f7;
+  border: 1px solid #a855f7;
+}
+
+/* 切片滑块 */
+.slice-slider {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 80%;
+  width: 20px;
+  z-index: 10;
+}
+
+.slice-slider input[type="range"] {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  height: 100%;
+  width: 20px;
+  appearance: none;
+  background: transparent;
+}
+
+.slice-slider input[type="range"]::-webkit-slider-track {
+  width: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.slice-slider input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* 工具栏 */
+.toolbar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-right: 1px solid var(--color-border);
+}
+
+.toolbar-group:last-child {
+  border-right: none;
+}
+
+/* 按钮样式 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #4f46e5;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: #e2e8f0;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+.btn-icon {
+  padding: 8px;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.btn-icon.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-icon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 侧边栏 */
+.sidebar {
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  width: 300px;
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px;
+}
+
+.sidebar-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+/* 器官列表 */
+.organ-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.organ-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.organ-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.organ-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.organ-name {
+  flex: 1;
+  font-size: 13px;
+}
+
+.organ-toggle {
+  opacity: 0.5;
+}
+
+/* 加载状态 */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 进度条 */
+.progress-bar {
+  width: 200px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.3s;
+}
+
+/* 文件上传区域 */
+.upload-zone {
+  border: 2px dashed var(--color-border);
+  border-radius: 12px;
+  padding: 48px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.upload-zone:hover {
+  border-color: var(--color-primary);
+  background: rgba(99, 102, 241, 0.05);
+}
+
+.upload-zone.dragging {
+  border-color: var(--color-primary);
+  background: rgba(99, 102, 241, 0.1);
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d5c;
+}

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=停止 VISTA3D 推理服务
+Comment=一键停止 infer_api
+Terminal=true
+Exec=/bin/bash -lc "/bin/bash /home/ai/vista3d-arm/stop_infer_oneclick.sh"
+Path=/home/ai/vista3d-arm
+Icon=process-stop
+Categories=Development;

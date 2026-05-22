@@ -1,0 +1,106 @@
+# VISTA3D 完整部署配置
+
+version: '3.8'
+
+services:
+  # ============================
+  # FastAPI 后端服务
+  # ============================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vista3d-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - NGC_API_KEY=${NGC_API_KEY:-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}
+      - VISTA3D_MODE=${VISTA3D_MODE:-cloud}
+      - VISTA3D_LOCAL_URL=http://vista3d:8000/v1/vista3d/inference
+      - UPLOAD_DIR=/app/uploads
+      - RESULTS_DIR=/app/results
+    volumes:
+      - uploads_data:/app/uploads
+      - results_data:/app/results
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - vista3d-network
+
+  # ============================
+  # VISTA3D NIM 推理服务 (需要 NVIDIA GPU)
+  # 注意：仅在有 GPU 的服务器上启用
+  # ============================
+  # vista3d:
+  #   image: nvcr.io/nim/nvidia/vista3d:latest
+  #   container_name: vista3d-nim
+  #   runtime: nvidia
+  #   environment:
+  #     - NGC_API_KEY=${NGC_API_KEY}
+  #     - CUDA_VISIBLE_DEVICES=0
+  #   ports:
+  #     - "8000:8000"
+  #   shm_size: '8gb'
+  #   volumes:
+  #     - nim_cache:/opt/nim/.cache
+  #   restart: unless-stopped
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu]
+  #   networks:
+  #     - vista3d-network
+
+  # ============================
+  # React 前端 (第三阶段添加)
+  # ============================
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: vista3d-frontend
+  #   ports:
+  #     - "3000:80"
+  #   environment:
+  #     - REACT_APP_API_URL=http://localhost:8080
+  #   depends_on:
+  #     - backend
+  #   networks:
+  #     - vista3d-network
+
+  # ============================
+  # Nginx 反向代理 (生产环境)
+  # ============================
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: vista3d-nginx
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./nginx/certs:/etc/nginx/certs:ro
+  #   depends_on:
+  #     - backend
+  #     - frontend
+  #   networks:
+  #     - vista3d-network
+
+volumes:
+  uploads_data:
+    driver: local
+  results_data:
+    driver: local
+  nim_cache:
+    driver: local
+
+networks:
+  vista3d-network:
+    driver: bridge

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=启动 VISTA3D 推理服务
+Comment=一键启动 infer_api
+Terminal=true
+Exec=/bin/bash -lc /home/ai/vista3d-arm/start_infer_oneclick.sh
+Path=/home/ai/vista3d-arm
+Icon=utilities-terminal
+Categories=Development;

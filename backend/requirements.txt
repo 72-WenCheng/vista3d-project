@@ -1,0 +1,35 @@
+# VISTA3D Backend Dependencies
+
+# FastAPI 框架
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# 数据验证
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# HTTP 客户端
+httpx>=0.26.0
+requests>=2.31.0
+
+# 医学影像处理
+nibabel>=5.2.0
+pynrrd>=1.0.0
+pydicom>=2.4.0
+
+# 数值计算
+numpy>=1.24.0
+scipy>=1.11.0
+
+# 图像处理
+Pillow>=10.0.0
+scikit-image>=0.22.0
+matplotlib>=3.8.0
+
+# 3D 网格导出 (可选)
+numpy-stl>=3.1.0
+
+# 工具
+python-dotenv>=1.0.0
+aiofiles>=23.2.0
